@@ -30,7 +30,7 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 
 + visualize frequency distributions for all  features and point out potential troubles with the Decision Model. ( on all dimensions )
 + + correlation between measures (i.e diabetesPCD VS rasaPDC)
-+ + count  measures intersection i.e $Diabetes\cap{RASA}$
++ + count  measures intersection i.e $#(Diabetes\cap{RASA})$
 
 ## Predictive Modeling for The Decision Model (4/5- days + Nehama Back and forth)
 
