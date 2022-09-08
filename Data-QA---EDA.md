@@ -30,15 +30,14 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 
 + visualize frequency distributions for all  features and point out potential troubles with the Decision Model. ( on all dimensions )
 + + correlation between measures (i.e diabetesPCD VS rasaPDC)
-+ + count  measures intersection i.e $#(Diabetes\cap{RASA})$
++ + count  measures intersection i.e $Diabetes\cap{RASA)$
 
-## Predictive Modeling for The Decision Model (4/5- days + Nehama Back and forth)
+## Predictive Modeling for The Decision Model (4/5- days + Discussion)
 
 
 + Labeling members with  adherence change 
-+ Labeling with members with  MOP
-+ Hypothesis Testing (moving from Tier gives Adherence)
-+ correlations with new features not in the Model (such as change of RASA medication family)
++ Labeling with members with  Mail ordering history 
++ Hypothesis formulation (moving from Tier cause adherence? change of RASA family cause adherence?)
 + Prepare  communication Documentation  to the CS
    
 ## Ctrl/Treatment partition Validation 
@@ -46,16 +45,15 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 + Detect unbalanced representation of members groups such as members with mixed measures 
 + Compute Prior Adherence change in each  one of the groups
 + Conducting Simulations to validate our Statistical Power :
-+ + Treatment members will have PDC score : PDC ~ propensity + Medorion_impact(i.e 1%,2%,..)
-+ + Ctrl members will have PDC score : PDC ~ propensity 
++ + Treatment members will have adherence based on propensity + Medorion assumed Impact: $adherence ~ propensity + Medorion_impact(1%,2%,..)$
++ + Ctrl members will have adherence  : $adherence ~ propensity$ 
 
 
 
 ## Strategy Validation   
 
 + Relation Analysis between  the measures  
-+ + 1/0 adherence change labeling  per measure RASA diabetes..
-+ + Propensity Model Between Measures Only 
++ + measure1  adherence ~ measure2 adherence ..
  
   
 
@@ -71,20 +69,20 @@ graph TD
 
 ```
 
-### interventions 
+### interventions (Treatments on the treat group)
 
-+ sent 
-+ open 
-+ clicked 
++ mail sent 
++ mail opened 
++ mail clicked 
 + went to lending page 
 
 
-### Metrics :
+### Target  Metrics (KPI's) :
 
-+ mail order from 0 to  1
-+ tier 3 change from 0 to 0
-+ PDC change
-+ how fast was the change in PDC from getting the mail  
++ mail order changed  from 0 to  1
++ tier 3 changed   from 0 to 0
++ adherence changed  
++ How much time took for a PDC change from getting a message (comping to the time took for those in the ctrl group) 
 
 
 # Phase 3
