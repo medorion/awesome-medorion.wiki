@@ -1,16 +1,36 @@
 # Phase 1
 
-## QA on Raw data (1 - Auto EDA)
+## QA on Raw data  workflow (1 - Auto EDA)
 
 + NA's report  
 + visualize frequency distributions for all  features and compare with prior belief  ( on all dimensions )
 + + need to create prior beliefs document 
+
+### EDA Report Creation  
+
+```python
+
+import numpy as np
+import pandas as pd
+from pandas_profiling import ProfileReport
+
+# load data
+Rx_df = pd.read_csv('C:/Users/haiml/Downloads/bquxjob_4674edff_18312e74ff6.csv')
+
+# create report object 
+profile_Rx = ProfileReport(Rx_df, title="Rx Report") 
+
+
+#export to HTML 
+profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
+
+```
    
 ## QA on  features  data (1 -Auto EDA)
 
 + visualize frequency distributions for all  features and point out potential troubles with the Decision Model. ( on all dimensions )
-+ + correlation between measures (ie diabPCD VS rasaPDC)
-+ + count mixed measures 
++ + correlation between measures (i.e diabetesPCD VS rasaPDC)
++ + count  measures intersection i.e $Diabetes\cap{RASA}$
 
 ## Predictive Modeling for The Decision Model (4/5- days + Nehama Back and forth)
 
