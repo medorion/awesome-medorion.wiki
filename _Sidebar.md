@@ -1,5 +1,5 @@
 Decision-Model wiki
 -------------------------------------
 
-- [[Data QA]]
-- [[Main]]
+- [[Data QA EDA]]
+- [[Main Process]]
