@@ -30,7 +30,7 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 
 + visualize frequency distributions for all  features and point out potential troubles with the Decision Model. ( on all dimensions )
 + + correlation between measures (i.e diabetesPCD VS rasaPDC)
-+ + count  measures intersection i.e $Diabetes\cap{RASA)$
++ + count  measures intersection i.e $Diabetes\cap{RASA}$
 
 ## Predictive Modeling for The Decision Model (4/5- days + Discussion)
 
@@ -45,8 +45,8 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 + Detect unbalanced representation of members groups such as members with mixed measures 
 + Compute Prior Adherence change in each  one of the groups
 + Conducting Simulations to validate our Statistical Power :
-+ + Treatment members will have adherence based on propensity + Medorion assumed Impact: $adherence ~ propensity + Medorion_impact(1%,2%,..)$
-+ + Ctrl members will have adherence  : $adherence ~ propensity$ 
++ + Treatment members will have adherence based on propensity + Medorion assumed Impact: adherence ~ propensity + Medorion_impact(i.e 1%,2%,..)
++ + Ctrl members will have adherence  : adherence ~ propensity
 
 
 
