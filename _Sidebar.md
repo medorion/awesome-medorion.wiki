@@ -3,5 +3,6 @@ Decision-Model wiki
 - [[Home]]
 - [[Data QA EDA]]
 - + [[QA report]]
-- [[Main Process]]
+- [[Decision-Model Creation,Validations,Updating]]
 - + [[Pharmacy Measures]]
+ 
