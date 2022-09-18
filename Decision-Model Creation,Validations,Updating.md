@@ -1,15 +1,23 @@
-- [Decision Model Creation](#decision-model-creation)
+- [Decision Model Creation Lifecycle](#decision-model-creation-lifecycle)
+- [Data  QA  - TimeLine: initial modeling(Data elements)](#data--qa----timeline-initial-modelingdata-elements)
+- [Raw data](#raw-data)
+  - [Extract Features](#extract-features)
+- [EDA  - TimeLine: initial modeling(Data elements)](#eda----timeline-initial-modelingdata-elements)
+  - [Labeling (Primary)](#labeling-primary)
+  - [Labeling (secondary)](#labeling-secondary)
+  - [Labeling (ternary)](#labeling-ternary)
+- [EBR validation](#ebr-validation)
 
 
 
 
-# Decision Model Creation 
+# Decision Model Creation Lifecycle 
 
 
 ```mermaid
 sequenceDiagram
     
-    TimeLine ->> TimeLine: before observing the data 
+    TimeLine ->> TimeLine: pre data modeling 
     loop
     DS->> DS : Clinical Research - Table creation 
     end
@@ -20,20 +28,145 @@ sequenceDiagram
     DS->>DS: Scripts ,Yamls
     DS->>Behavioral : Features validation
     Behavioral->>DS : Features validation
+    loop
+    DS->>Behavioral :  weights validation 
+    Behavioral->>DS :  weights validation 
+    end
 
-    TimeLine ->> TimeLine: getting the data  
+    TimeLine ->> TimeLine: initial modeling(Data elements)  
     DS->>DS  : QA - validating completeness of the data and  correlations
     loop
     DS->>Behavioral : QA results -impact Decision Model 
     Behavioral->>DS : Updating the decision Model 
-    DS->>Operations  : Communicating the changes 
+    DS->>Operations : Communicating the changes 
     Operations->>DS : Feedback 
     end
-    DS->> Customer success : Decision Model report 
-    loop 
-    DS->>DS: EBR models creation (fine tuning the weights)
+
+    TimeLine ->>TimeLine: initial modeling(weights fine-tuning)
+    DS->>DS :  Calculate  EBR  scores 
+    loop
+    DS->> Customer success : Report Distributions,Decision Factors Stats and logic(i.e transperncy)
+    Customer success ->> Behavioral : Feedback  
+    Customer success ->> DS : weights update  
     end
+    TimeLine ->>TimeLine: initial modeling(Model publication)
     DS->> Devs/Product : upload EBR table
-    DS->> Customer success : report Decision Factors Stats and logic(i.e transperncy)
+
+    TimeLine ->> TimeLine: adjusted modeling
+    loop
+    DS->> DS : feedback data  analysis 
+    DS->> Behavioral : feedback data  integration to the decision model 
+    end
+    DS->> Devs/Product : update EBR table
+
 
 ```
+
+
+# Data  QA  - TimeLine: initial modeling(Data elements) 
+
+# Raw data 
+
++ create report  
+
+
+```python
+
+import numpy as np
+import pandas as pd
+from pandas_profiling import ProfileReport
+
+# load data
+Rx_df = pd.read_csv('C:/Users/haiml/Downloads/bquxjob_4674edff_18312e74ff6.csv')
+
+# create report object 
+profile_Rx = ProfileReport(Rx_df, title="Rx Report") 
+
+
+#export to HTML 
+profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
+
+```
+
++ Raw data prior assumption verification [QA report](https://github.com/medorion/Decision-Model/wiki/QA-report)
++ - [x] Raw data report assumption 
+
+
+## Extract Features
+
++ - [ ] features Engineering    
++ Engineered features prior assumption verification [QA report](https://github.com/medorion/Decision-Model/wiki/QA-report)
++ - [ ] Engineered features report assumption 
+
+# EDA  - TimeLine: initial modeling(Data elements) 
+
+
+
+## Labeling (Primary)
+
++ create labels of :   adherence
++  extract features 
++  - [x] feature extraction  infra 
++ build classification trees   according to the labels 
++  - [ ] classification trees  infra   
++ use the trees to validate The decision Model and/or give additional features to endorse the decision model 
+
+
+## Labeling (secondary)
+
++ create labels of : adherence ->  non-adherence
+
+|  date   |member          |adherence                                               |
+|---:|:-----------------------|:----------------------------------------------------------------|
+|  0 | Jhon              |         1                                                        |
+|  1 | Jhon               | 1                                    |
+|  2 | Jhon | 1                                      |
+|  3 | Jhon              |       0                                                          |
+|  4 | Jhon                 |                        0                                         |
+|  5 | Jhon            | 0    |
+|  6 | Jhon             | 0                                      |
+  
++  - [ ] labeling infra 
++  extract all info with regard to date 2 : pharmacy location before and after , copay's before and after , other medications
++  - [ ] feature extraction  infra 
+
++ create labels of :  non-adherence ->  adherence
+  
+|  date   |member          |adherence                                               |
+|---:|:-----------------------|:----------------------------------------------------------------|
+|  0 | Jhon              |        0                                                        |
+|  1 | Jhon               | 0                                    |
+|  2 | Jhon | 0                                      |
+|  3 | Jhon              |       0                                                          |
+|  4 | Jhon                 |                        0                                         |
+|  5 | Jhon            | 1    |
+|  6 | Jhon             | 1                                      |
+  
++ extract all info with regard to date 5 : pharmacy location before and after , copay's before and after , other medications 
++  - [ ] labeling infra 
++  extract all info with regard to date 2 : pharmacy location before and after , copay's before and after , other medications
++  - [ ] feature extraction  infra 
+
++ build classification trees   according to the labels 
++  - [ ] classification trees  infra   
++ use the trees to validate The decision Model and/or give additional features to endorse the decision model 
+
+## Labeling (ternary)
+
++ Mail order  : 1/0
++ zip level adherence  : group by zip code and average on adherence 
+
+
+
+
+# EBR validation 
+
++ Acordining to the QA and up to date EDA update the Decision Model 
++ Run Gini test on initial model 
++ - [ ] Gini test infra 
++ update the decision Model 
++ Build EBR according to the Decision Model 
++ - [ ] EBRt infra 
+
+
+
