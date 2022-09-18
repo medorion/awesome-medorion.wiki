@@ -1,12 +1,13 @@
 - [Decision Model Creation Lifecycle](#decision-model-creation-lifecycle)
 - [Data  QA  - TimeLine: initial modeling(Data elements)](#data--qa----timeline-initial-modelingdata-elements)
 - [Raw data](#raw-data)
-  - [Extract Features](#extract-features)
+  - [Extract Features (Basic- Decision Model driven )](#extract-features-basic--decision-model-driven-)
+- [EBR validation](#ebr-validation)
 - [EDA  - TimeLine: initial modeling(Data elements)](#eda----timeline-initial-modelingdata-elements)
   - [Labeling (Primary)](#labeling-primary)
   - [Labeling (secondary)](#labeling-secondary)
   - [Labeling (ternary)](#labeling-ternary)
-- [EBR validation](#ebr-validation)
+    - [Misc](#misc)
 
 
 
@@ -89,14 +90,30 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 ```
 
 + Raw data prior assumption verification [QA report](https://github.com/medorion/Decision-Model/wiki/QA-report)
-+ - [x] Raw data report assumption 
++ - [ ] Need to consult with Ops about prior assumptions 
++ - [x] Raw data report assumption
++  communicate results  
 
 
-## Extract Features
+## Extract Features (Basic- Decision Model driven )
 
-+ - [ ] features Engineering    
++ - [x] features Engineering    
 + Engineered features prior assumption verification [QA report](https://github.com/medorion/Decision-Model/wiki/QA-report)
-+ - [ ] Engineered features report assumption 
++ - [ ] Engineered features report assumption ( also validate correlations)
++ communicate to both Ops and behavioral 
+
+
+# EBR validation 
+
++ Acordining to the QA and up to date EDA update the Decision Model 
++ Run Gini test on initial model (synth data validation)
++ + communicate with Nehama
++ - [x] Gini test infra 
++ update the decision Model (weights)
++ Build EBR according to the Decision Model 
++ - [x] EBR infra 
++ + Communicate with Ops/CS create report for the CS for The (Distribution)
++ - [ ] create report  
 
 # EDA  - TimeLine: initial modeling(Data elements) 
 
@@ -105,12 +122,11 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 ## Labeling (Primary)
 
 + create labels of :   adherence
-+  extract features 
-+  - [x] feature extraction  infra 
 + build classification trees   according to the labels 
 +  - [ ] classification trees  infra   
 + use the trees to validate The decision Model and/or give additional features to endorse the decision model 
-
++ communicate to Nehama 
++  + condition on previous output decide to communicate to the CS
 
 ## Labeling (secondary)
 
@@ -129,6 +145,7 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 +  - [ ] labeling infra 
 +  extract all info with regard to date 2 : pharmacy location before and after , copay's before and after , other medications
 +  - [ ] feature extraction  infra 
+  
 
 + create labels of :  non-adherence ->  adherence
   
@@ -159,14 +176,10 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 
 
 
-# EBR validation 
-
-+ Acordining to the QA and up to date EDA update the Decision Model 
-+ Run Gini test on initial model 
-+ - [ ] Gini test infra 
-+ update the decision Model 
-+ Build EBR according to the Decision Model 
-+ - [ ] EBRt infra 
 
 
+
+### Misc 
+
++ extract additional features(time driven)
 
