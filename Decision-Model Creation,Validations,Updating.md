@@ -161,7 +161,7 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
   
 + extract all info with regard to date 5 : pharmacy location before and after , copay's before and after , other medications 
 +  - [ ] labeling infra 
-+  extract all info with regard to date 2 : pharmacy location before and after , copay's before and after , other medications
++  extract all info with regard to date 5 : pharmacy location before and after , copay's before and after , other medications
 +  - [ ] feature extraction  infra 
 
 + build classification trees   according to the labels 
@@ -170,8 +170,8 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 
 ## Labeling (ternary)
 
-+ Mail order  : 1/0
-+ zip level adherence  : group by zip code and average on adherence 
++ Mail order  : 1/0 (will drive Phenotyps )
++ zip level adherence  : group by zip code and average on adherence (will drive Phenotyps)
 
 
 
@@ -182,4 +182,5 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 ### Misc 
 
 + extract additional features(time driven)
++ use feedback  data to label  decision factors (went to side effects landing page will be labled wit hsided effect) 
 
