@@ -1,12 +1,12 @@
 - [Decision Model Creation Lifecycle](#decision-model-creation-lifecycle)
 - [Data  QA  - TimeLine: initial modeling(Data elements)](#data--qa----timeline-initial-modelingdata-elements)
-- [Raw data](#raw-data)
+  - [Raw data](#raw-data)
   - [Extract Features (Basic- Decision Model driven )](#extract-features-basic--decision-model-driven-)
-- [EBR validation](#ebr-validation)
+- [EBR - TimeLine: initial modeling(weights fine-tuning)](#ebr---timeline-initial-modelingweights-fine-tuning)
 - [EDA  - TimeLine: initial modeling(Data elements)](#eda----timeline-initial-modelingdata-elements)
   - [Labeling (Primary)](#labeling-primary)
   - [Labeling (secondary)](#labeling-secondary)
-  - [Labeling (ternary)](#labeling-ternary)
+  - [Labeling for Phenotypes  (ternary)](#labeling-for-phenotypes--ternary)
     - [Misc](#misc)
 
 
@@ -46,7 +46,7 @@ sequenceDiagram
     TimeLine ->>TimeLine: initial modeling(weights fine-tuning)
     DS->>DS :  Calculate  EBR  scores 
     loop
-    DS->> Customer success : Report Distributions,Decision Factors Stats and logic(i.e transperncy)
+    DS ->> Customer success : Report Distributions,Decision Factors Stats and logic(i.e transperncy)
     Customer success ->> Behavioral : Feedback  
     Customer success ->> DS : weights update  
     end
@@ -66,9 +66,9 @@ sequenceDiagram
 
 # Data  QA  - TimeLine: initial modeling(Data elements) 
 
-# Raw data 
+## Raw data 
 
-+ create report  
++ create report   for each of the raw tables 
 
 
 ```python
@@ -90,30 +90,36 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 ```
 
 + Raw data prior assumption verification [QA report](https://github.com/medorion/Decision-Model/wiki/QA-report)
-+ - [ ] Need to consult with Ops about prior assumptions 
++ - [x] Need to consult with Ops about prior assumptions 
 + - [x] Raw data report assumption
-+  communicate results  
++ communicate results  
++ Ops to return with  feedback if needed
+  
 
 
 ## Extract Features (Basic- Decision Model driven )
 
-+ - [x] features Engineering    
 + Engineered features prior assumption verification [QA report](https://github.com/medorion/Decision-Model/wiki/QA-report)
++ - [x] features Engineering    
 + - [ ] Engineered features report assumption ( also validate correlations)
-+ communicate to both Ops and behavioral 
++ communicate to both Ops 
++ Ops to return with feedback if needed 
 
 
-# EBR validation 
+# EBR - TimeLine: initial modeling(weights fine-tuning)
 
 + Acordining to the QA and up to date EDA update the Decision Model 
 + Run Gini test on initial model (synth data validation)
 + + communicate with Nehama
++ - [ ] Synth data distribution config 
 + - [x] Gini test infra 
 + update the decision Model (weights)
++ run few simulation for consistency 
 + Build EBR according to the Decision Model 
 + - [x] EBR infra 
 + + Communicate with Ops/CS create report for the CS for The (Distribution)
 + - [ ] create report  
++ Push EBR
 
 # EDA  - TimeLine: initial modeling(Data elements) 
 
@@ -142,8 +148,8 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 |  5 | Jhon            | 0    |
 |  6 | Jhon             | 0                                      |
   
-+  - [ ] labeling infra 
 +  extract all info with regard to date 2 : pharmacy location before and after , copay's before and after , other medications
++  - [ ] labeling infra 
 +  - [ ] feature extraction  infra 
   
 
@@ -161,26 +167,28 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
   
 + extract all info with regard to date 5 : pharmacy location before and after , copay's before and after , other medications 
 +  - [ ] labeling infra 
-+  extract all info with regard to date 5 : pharmacy location before and after , copay's before and after , other medications
 +  - [ ] feature extraction  infra 
 
 + build classification trees   according to the labels 
 +  - [ ] classification trees  infra   
 + use the trees to validate The decision Model and/or give additional features to endorse the decision model 
 
-## Labeling (ternary)
+## Labeling for Phenotypes  (ternary)
 
-+ Mail order  : 1/0 (will drive Phenotyps )
-+ zip level adherence  : group by zip code and average on adherence (will drive Phenotyps)
-
-
-
++ Mail order  : 1/0 
++  - [ ] labeling infra 
++  - [ ] feature extraction  infra 
++ zip level adherence  : group by zip code and average on adherence 
++ + If we will detect zip codes with high adherence rate but no supporting  features to explain it , it means that network features that are not visible  to us are effecting it  (i.e in network providers)
+  
 
 
 
 
 ### Misc 
 
-+ extract additional features(time driven)
-+ use feedback  data to label  decision factors (went to side effects landing page will be labled wit hsided effect) 
++ extract additional features(time series driven)
++ additional features creation : complex regime, high utilizers score etc ...  
++ use feedback  data to label  decision factors (went to side effects landing page will be labled with sided effect) 
++ Bias testing -  synth data creation 
 
