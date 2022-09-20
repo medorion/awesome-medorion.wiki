@@ -65,12 +65,12 @@ sequenceDiagram
 
 <!-- 1. skyview
    1.1 pre data - past - mostly ds bs interaction (research scripts Yaml's )
-   1.2 getting the data :
+   1.2 getting the data (go deeper):
        1.2.1 ops Qa raw data (e.g na's in measure value , constant approve  column)
        1.2.2 DS QA features (e.g distance from pharmacy distribution make sense,correlations )
        1.2.3 updating the model    
     1.3 calculate EBR
-       1.3.1 EBR transperncy report 
+       1.3.1 EBR transperncy report (go deeper )
     1.4 uploading to prod
     1.5 after upload 
        1.5.1 updating the model 
@@ -105,7 +105,7 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 + Raw data prior assumption verification [QA report](https://github.com/medorion/Decision-Model/wiki/QA-report)
 + - [x] Need to consult with Ops about prior assumptions 
 + - [x] Raw data report assumption
-+ communicate results  
++ communicate results  mainly  alerts and values codings conflicts 
   
 
 
@@ -117,8 +117,8 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 + Engineered features prior assumption verification [QA report](https://github.com/medorion/Decision-Model/wiki/QA-report)
 + - [x] features Engineering    
 + - [ ] Engineered features report assumption ( also validate correlations)
-+ communicate to both Ops 
-+ Ops to return with feedback if needed 
++ communicate to both Ops and Behaviral  
++ Report Decision Model problems 
 
 
 # EBR - TimeLine: initial modeling(weights fine-tuning)
