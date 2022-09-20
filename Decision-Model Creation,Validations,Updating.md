@@ -1,6 +1,6 @@
 - [Decision Model Creation Lifecycle](#decision-model-creation-lifecycle)
 - [Data  QA  - TimeLine: initial modeling(Data elements)](#data--qa----timeline-initial-modelingdata-elements)
-  - [Raw data](#raw-data)
+  - [Raw data  - Ops](#raw-data----ops)
   - [Extract Features (Basic- Decision Model driven )](#extract-features-basic--decision-model-driven-)
 - [EBR - TimeLine: initial modeling(weights fine-tuning)](#ebr---timeline-initial-modelingweights-fine-tuning)
 - [EDA  - TimeLine: initial modeling(Data elements)](#eda----timeline-initial-modelingdata-elements)
@@ -60,15 +60,28 @@ sequenceDiagram
     end
     DS->> Devs/Product : update EBR table
 
-
 ```
 
 
+<!-- 1. skyview
+   1.1 pre data - past - mostly ds bs interaction (research scripts Yaml's )
+   1.2 getting the data :
+       1.2.1 ops Qa raw data (e.g na's in measure value , constant approve  column)
+       1.2.2 DS QA features (e.g distance from pharmacy distribution make sense,correlations )
+       1.2.3 updating the model    
+    1.3 calculate EBR
+       1.3.1 EBR transperncy report 
+    1.4 uploading to prod
+    1.5 after upload 
+       1.5.1 updating the model 
+       1.5.2 EDA report for the CS 
+ -->
+
 # Data  QA  - TimeLine: initial modeling(Data elements) 
 
-## Raw data 
+## Raw data  - Ops
 
-+ create report   for each of the raw tables 
+**create report   for each of the raw tables. Ops Qa level  (e.g na's in measure value , constant approve  column)**
 
 
 ```python
@@ -93,11 +106,13 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 + - [x] Need to consult with Ops about prior assumptions 
 + - [x] Raw data report assumption
 + communicate results  
-+ Ops to return with  feedback if needed
   
 
 
 ## Extract Features (Basic- Decision Model driven )
+
+**create report   for each of the raw tables. Ops Qa level  (e.g na's in measure value , constant approve  column)**
+
 
 + Engineered features prior assumption verification [QA report](https://github.com/medorion/Decision-Model/wiki/QA-report)
 + - [x] features Engineering    
