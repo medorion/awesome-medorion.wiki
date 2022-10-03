@@ -34,6 +34,7 @@
 
 + Filtering by measure and label 
 + + sampling according to the proportions we calculated for this measure 
++ + this population will not be sampled for the other measures 
 
 
 ```mermaid
