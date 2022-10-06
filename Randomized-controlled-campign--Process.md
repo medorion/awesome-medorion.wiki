@@ -140,7 +140,7 @@ flowchart LR
 
 
 ```
-algorithm extracting ctrl size 
+algorithm extracting ctrl groups 
     input: gaps_dataframe = gaps_in_care, 
            list_of_measures = {MAH,MAC,MAD} ,
            measures ctrl group proportions,
