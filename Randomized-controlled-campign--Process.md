@@ -58,8 +58,8 @@ algorithm labeling
 
 ## calculating for each measure the ctrl / treat proportions to satisfy statistical metrics
 
-+ Diabetes : 27123 = Treatment~90% ; 3200 = Ctrl~10%
-+ Rasa : 30000 = Treatment~88% ; 4000 = Ctrl~12%
++ Diabetes  27123 = Treatment 90%   3200 = Ctrl 10%
++ Rasa  30000 = Treatment 88%   4000 = Ctrl 12%
 + .....
 
  ### Algorithm
@@ -104,10 +104,12 @@ algorithm extracting ctrl size
 ```
 
 
+
 ## Assigning to  Ctrl/Treat for each measure 
 
 + Filtering by measure and label 
 + + sampling according to the proportions we calculated for this measure 
++ + this population will not be sampled for the other measures 
 
 
 ```mermaid
