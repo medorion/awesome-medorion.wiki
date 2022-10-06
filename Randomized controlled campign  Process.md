@@ -1,10 +1,15 @@
 
 - [Ctrl Treatment assignment Process](#ctrl-treatment-assignment-process)
   - [Attaching to each member a label (each label represent a combination of measures):](#attaching-to-each-member-a-label-each-label-represent-a-combination-of-measures)
+    - [Algorithm](#algorithm)
   - [calculating for each measure the ctrl / treat proportions to satisfy statistical metrics](#calculating-for-each-measure-the-ctrl--treat-proportions-to-satisfy-statistical-metrics)
+    - [Algorithm](#algorithm-1)
   - [Assigning to  Ctrl/Treat for each measure](#assigning-to--ctrltreat-for-each-measure)
+    - [Algorithm](#algorithm-2)
   
 # Ctrl Treatment assignment Process 
+
+
 
 ## Attaching to each member a label (each label represent a combination of measures):
 
@@ -13,6 +18,8 @@
 + belong to measure B and D (3)
 + belong to measure A and C and Z (4)
 + ....
+
+
 
 
 | ID      |   Relevant measure label  |
@@ -25,11 +32,77 @@
 | Member6      |    ....    |
 | .....      |    ....    |
 
+
+ ### Algorithm
+
+ 
+```
+algorithm labeling 
+    input: gaps_dataframe = gaps_in_care, 
+           list_of_measures = {MAH,MAC,MAD} 
+    output: members Labels according to category 
+
+
+    possible_categories_assign ←  list_of_measures (e.g (MAH,MAC,MAD,[MAH,MAC],[MAH,MAD],.....,[MAH,MAC,MAD]))
+
+    for each member in gaps_dataframe do
+        member_label ← possible_categories_assign(gaps_dataframe[member])
+        gaps_dataframe[member,member_label] ←  member_label
+
+
+    return gaps_dataframe
+
+```
+
+
+
 ## calculating for each measure the ctrl / treat proportions to satisfy statistical metrics
 
 + Diabetes : 27123 = Treatment~90% ; 3200 = Ctrl~10%
 + Rasa : 30000 = Treatment~88% ; 4000 = Ctrl~12%
 + .....
+
+ ### Algorithm
+
+
+```
+algorithm extracting ctrl size 
+    input: gaps_dataframe = gaps_in_care, 
+           list_of_measures = {MAH,MAC,MAD} ,
+           medorion_impact = 0.02
+    output: measures ctrl group proportions  
+
+    
+    measures ctrl group proportion ← {}
+    for each measure in list_of_measures do
+        measure_data_frame ← filter_by(gaps_dataframe,measure)
+        measure_adherence ← mean(measure_data_frame[pdc])
+
+        measure_ctrl_group_size ← calculate_ctrl_group_size(measure_data_frame,measure_adherence,medorion_impact)
+        ## Python
+        import statsmodels as sm
+
+        effect_size = sm.stats.proportion.proportion_effectsize(measure_adherence + medorion_impact, measure_adherence)
+        measure_ctrl_group_size = sm.stats.power.tt_ind_solve_power(effect_size = effect_size,
+                                          alpha = 0.1,
+                                          nobs1 = None,
+                                          alternative = 'larger',
+                                          power=0.8)
+                                  
+        ##  
+
+        print(measure)
+        if  measure_ctrl_group_size < 0.1*(number of members in measure_data_frame)
+            
+            measures ctrl group proportions[measure] ←  measure_ctrl_group_size/(number of members in measure_data_frame)
+        else 
+            
+            print("warning: the ctrl group is to small be aware it may effect the power of the experiment ")
+            measures ctrl group proportions[measure] ←  0.1
+
+        return measures ctrl group proportions
+```
+
 
 ## Assigning to  Ctrl/Treat for each measure 
 
@@ -58,5 +131,32 @@ flowchart LR
     B2
     end
  
+
+```
+
+ ### Algorithm
+
+
+```
+algorithm extracting ctrl size 
+    input: gaps_dataframe = gaps_in_care, 
+           list_of_measures = {MAH,MAC,MAD} ,
+           measures ctrl group proportions,
+           labels = (MAH,MAC,MAD,[MAH,MAC],[MAH,MAD],.....,[MAH,MAC,MAD])
+           
+    output: measure ctrl groups  
+
+    measures ctrl groups ← {}
+
+    for each measure in list_of_measures do
+        for each label in labels do 
+            
+            measure_label_data_frame ← filter_by(gaps_dataframe,measure & label)
+            measure_label_data_frame_ctrl ← sample_from(measure_label_data_frame, measures ctrl group proportions[measure])
+
+            measures ctrl groups[measure] ←  measures ctrl groups[measure].append(measure_label_data_frame_ctrl)
+
+    return measures ctrl groups
+
 
 ```
