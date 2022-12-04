@@ -102,7 +102,7 @@
 |  1 | medical_coverage_begin               |       in the range of 2000-2022                                                                        |
 |  2 | medical_coverage_end   |         in the range of 2000-2050                                                                       |
 |  3 | medical_plan_code                                |                                                                               |
-|  4 | benefits_plan_code                             | in the range of 2018-2022                                                     |
+|  4 | benefits_plan_code                             |                                                      |
 |  5 | contracts_100day  (allowed_drug_days)         | the mass of the values  should be concentrating on 30,60,90 |
 |  6 | snapshot_ts_utc           |                                                                               |
 
