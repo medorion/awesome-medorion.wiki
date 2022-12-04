@@ -59,32 +59,6 @@
 |  6 | allowable_days_remaining |                                                                               |
 |  7 | snapshot_ts_utc          |                                                                               |
 
-## MD members
-
-### Alerts
-
-+ Data elements that are constant or Unsupported that  appear in Decision Model will damage it  and need to be removed 
-+ Correlated  data elements within the same decision factor will cause disproportion in the Primary  DFs assignment 
-+ Missing data elements that appear in Decision Model damage it  and need to be considered for removal
-
-### Variables Statistical validations
-
-|    | data elements            | statistical tests                                                             |
-|---:|:-------------------------|:------------------------------------------------------------------------------|
-|  0 | member_id                |  No duplicates                                                                              |
-|  1 | org_code                 |                                                                               |
-|  2 | app_code                 |                                                                               |
-|  3 | email                    | No duplicates                                                                              |
-|  4 | zip_code                   | in the range of 2018-2022                                                     |
-|  5 | first_name          | values between 0 to 1, the mass of the values  should be concentrating on 0.8 |
-|  6 | last_name             |                                                                               |
-|  7 | phone           |                                                                               |
-|  7 | birthday           |        age between 65 -105                                                                      |
-|  7 | snapshot_ts_utc           |                                                                               |
-|  7 | gender           |                                                                               |
-
-
-
 
 ## MD members
 
