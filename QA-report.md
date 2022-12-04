@@ -76,14 +76,14 @@
 |  1 | org_code                 |                                                                               |
 |  2 | app_code                 |                                                                               |
 |  3 | email                    | No duplicates                                                                              |
-|  4 | zip_code                   | in the range of 2018-2022                                                     |
-|  5 | first_name          | values between 0 to 1, the mass of the values  should be concentrating on 0.8 |
+|  4 | zip_code                   | (maybe check it's a valid zip code?)                                                     |
+|  5 | first_name          |    |
 |  6 | last_name             |                                                                               |
 |  7 | phone           |                                                                               |
 | 8 | birthday           |        age between 65 -105                                                                      |
 |  9 | snapshot_ts_utc           |                                                                               |
 |  10 | gender           |                                                                               |
-|  11 | lis           |     values in {NA,1,2,3,4}, the mass of the values  should NA                                                                          |
+|  11 | lis           |     values in {0,1,2,3,4}, the mass of the values should be 0                                                                          |
 
 
 ## Eligibility
