@@ -54,11 +54,13 @@ sequenceDiagram
     DS->> Devs/Product : upload EBR table
 
     TimeLine ->> TimeLine: adjusted modeling
+    Customer success ->> DS : Ads description 
     loop
     DS->> DS : feedback data  analysis 
+    DS->>Operations : Potential Data Bugs
     DS->> Behavioral : feedback data  integration to the decision model 
     end
-    DS->> Devs/Product : update EBR table
+    DS->> Devs/Product : update EBR table + summery report
 
 ```
 
