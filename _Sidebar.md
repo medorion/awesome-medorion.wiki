@@ -5,5 +5,5 @@ Decision-Model wiki
 - + [[QA report]]
 - [[Decision-Model Creation,Validations,Updating]]
 - + [[Pharmacy Measures]]
-- [[Randomized controlled campign  Process]]
+- [[Randomized controlled campign Process]]
  
