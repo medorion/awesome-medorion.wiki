@@ -1,5 +1,6 @@
 
 - [Ctrl Treatment assignment Process](#ctrl-treatment-assignment-process)
+  - [Stratified Grouping](#stratified-grouping)
   - [Attaching to each member a label (each label represent a combination of measures):](#attaching-to-each-member-a-label-each-label-represent-a-combination-of-measures)
     - [Algorithm](#algorithm)
   - [calculating for each measure the ctrl / treat proportions to satisfy statistical metrics](#calculating-for-each-measure-the-ctrl--treat-proportions-to-satisfy-statistical-metrics)
@@ -9,7 +10,16 @@
   
 # Ctrl Treatment assignment Process 
 
+## Stratified Grouping 
 
++ select columns to stratify e.g: last_pdc , tenure , group of  measures ....
++ for each column that is not categorical (i.e numeric) transform to buckets e.g: tenure 20 ->[0,30),tenure 40 ->[30,50) etc..
++ group by  "columns to stratify" and sample out members to control via the desired sample size(e.g 0.1).
+
+```python
+df.groupby(['tenure_bucket','statins_adherne'], group_keys=False).apply(lambda x: x.sample(frac=0.1))
+
+```
 
 ## Attaching to each member a label (each label represent a combination of measures):
 
