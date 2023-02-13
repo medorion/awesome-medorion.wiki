@@ -12,7 +12,16 @@
 
 ## Stratified Grouping 
 
-+ select columns to stratify e.g: last_pdc , tenure , group of  measures ....
++ select columns to stratify : 
++ + last_pdc before assignment  
++ + group of  measures (i.e  values {MAC},{MAC,MAD},....)
++ + number of days between day of assignment and the last pdc before assignment  
++ + allowable_days_remaining
++ + number of days between day of assignment and the last rx claim before assignment 
++ + tenure
++ + latitude
++ + longitude 
++ + new appearance in the system 
 + for each column that is not categorical (i.e numeric) transform to buckets e.g: tenure 20 ->[0,30),tenure 40 ->[30,50) etc..
 + group by  "columns to stratify" and sample out members to control via the desired sample size(e.g 0.1).
 
