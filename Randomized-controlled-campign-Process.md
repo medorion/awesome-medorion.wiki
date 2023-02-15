@@ -19,6 +19,7 @@
 + + allowable_days_remaining
 + + number of days between day of assignment and the last rx claim before assignment 
 + + tenure
++ + lis
 + + latitude
 + + longitude 
 + + new appearance in the system 
