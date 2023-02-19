@@ -10,7 +10,22 @@
   
 # Ctrl Treatment assignment Process 
 
-## Stratified Grouping 
+## Stratified Grouping (Preventive)
+
++ select columns to stratify : 
++ + last_pdc before assignment  (medication pdc) -> e.g All population 30%{0.85} -> test 30%{0.85} ,ctrl 30%{0.85}
++ + last_pdc before assignment  (preventive pdc 1/0) -> e.g All population 60%{1} -> test 60%{1} ,ctrl 60%{0} 
++ + group of  measures (i.e  values {MAC},{MAC,MAD},....)
++ + number of days between day of assignment and the last pdc before assignment  
++ + tenure (plan) (2 buckets :threshold )
++ + lis (5 buckets)
++ + latitude (nice to have) (40 buckets)
++ + longitude (nice to have) (40 buckets)
++ for each column that is not categorical (i.e numeric) transform to buckets e.g: tenure 20 ->[0,30),tenure 40 ->[30,50) etc..
++ group by  "columns to stratify" and sample out members to control via the desired sample size(e.g 0.1).
+
+
+## Stratified Grouping (Medications)
 
 + select columns to stratify : 
 + + last_pdc before assignment  
