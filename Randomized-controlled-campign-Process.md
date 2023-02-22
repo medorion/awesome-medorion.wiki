@@ -14,7 +14,7 @@
 
 + select columns to stratify : 
 + + last_pdc<_measure> before assignment  (medication pdc) -> e.g All population 30%{0.85} -> test 30%{0.85} ,ctrl 30%{0.85}
-~+ + last_pdc() before assignment  (preventive pdc 1/0) -> e.g All population 60%{1} -> test 60%{1} ,ctrl 60%{0}~
++ + ~last_pdc() before assignment  (preventive pdc 1/0) -> e.g All population 60%{1} -> test 60%{1} ,ctrl 60%{0}~
 + + group of  measures (i.e  values {MAC},{MAC,MAD},....)
 + + number of days between day of assignment and the last pdc before assignment  
 + + tenure (plan) (2 buckets :threshold )
