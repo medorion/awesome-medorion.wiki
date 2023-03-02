@@ -8,6 +8,8 @@
   - [Labeling (secondary)](#labeling-secondary)
   - [Labeling for Phenotypes  (ternary)](#labeling-for-phenotypes--ternary)
     - [Misc](#misc)
+    - [Process DS (inner look)](#process-ds-inner-look)
+  - [weweew](#weweew)
 
 
 
@@ -209,3 +211,56 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 + use feedback  data to label  decision factors (went to side effects landing page will be labled with sided effect) 
 + Bias testing -  synth data creation 
 
+### Process DS (inner look)
+
+
+````mermaid
+flowchart TB
+    subgraph DATA
+    a1[Daily ingestion of consumption]-->|Batch ETL|a2[(Database)]
+    b1[Features]<-->|feat eng | a2
+    end
+    DATA --> |Ongoing Validiation|a5[Data Tests Alerts]
+    DATA --> |Weekly inference job|a3[Predictions and visualizations]
+    DATA --> a4[Ongoing Model development]
+    a4 --> |Model versioning|a6[(Modeling Scripts storage)]
+    a6 -->a3
+    a3-->a7[(Prediction reports)]
+    a7<-->|Ongoing Analysis|a8[BI analytics]
+    a8-->a9[Decision model update]
+    subgraph a5[Data Tests Alerts]
+    op[Suggests test]-->rs[(test script for alert)]
+    rs-->opbi[BI analytics]
+    end
+    subgraph a4[Ongoing Model development]
+    res[research]-->exp[expermantaion]    
+    end
+    
+
+
+````
+
+
+
+## weweew
+
+```mermaid
+sequenceDiagram
+    
+    TimeLine ->> TimeLine: pre data modeling 
+    loop
+    DS->> DS : Clinical Research - Table creation 
+    end
+    Behavioral->>DS: Decision Barriers  Model Documentation (Decision factors,concepts,weights)
+    loop 
+    DS->>DS: Features Engineering 
+    end
+    DS->>DS: Scripts ,Yamls
+    DS->>Behavioral : Features validation
+    Behavioral->>DS : Features validation
+    loop
+    DS->>Behavioral :  weights validation 
+    Behavioral->>DS :  weights validation 
+    end
+
+```
