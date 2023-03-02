@@ -44,6 +44,7 @@ sequenceDiagram
     loop
     DS->>DS : feature script
     end
+    DS->>Research: features for research use 
     end
 
     Timeline->>Timeline : Client Decide to deploy  the Decision model / phenotypes / Rule update etc
