@@ -1,5 +1,6 @@
 
 - [Ctrl Treatment assignment Process](#ctrl-treatment-assignment-process)
+  - [staratgy movement](#staratgy-movement)
   - [Stratified Grouping](#stratified-grouping)
   - [Attaching to each member a label (each label represent a combination of measures):](#attaching-to-each-member-a-label-each-label-represent-a-combination-of-measures)
     - [Algorithm](#algorithm)
@@ -9,6 +10,10 @@
     - [Algorithm](#algorithm-2)
   
 # Ctrl Treatment assignment Process 
+
+## staratgy movement 
+
+
 
 ## Stratified Grouping 
 
