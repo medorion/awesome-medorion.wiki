@@ -24,8 +24,8 @@ sequenceDiagram
     OPS->>OPS: Model and Phenotype implementation in Production (Rule updates)
     end
 
-    OPS->>Business: Models Review and QA
-    Business->>client: Presentation 
+    DS->>Business: Models Review and QA
+    DS->>OPS: deployment
 
     BS->>BS: abstract model + catalog update
 
