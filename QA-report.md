@@ -5,36 +5,36 @@
 
 ### Alerts
 
-+ Data elements that are constant or Unsupported that  appear in Decision Model will damage it  and need to be removed 
-+ Correlated  data elements within the same decision factor will cause disproportion in the Primary  DFs assignment 
-+ Missing data elements that appear in Decision Model damage it  and need to be considered for removal
++ Data elements that are constant or Unsupported that appear in Decision Model will damage it and need to be removed 
++ Correlated data elements within the same decision factor will cause disproportion in the Primary DFs assignment 
++ Missing data elements that appear in Decision Model damage it and need to be considered for removal
 
 ### Variables Statistical validations
 
 |    | data elements          | statistical tests                                               |
 |---:|:-----------------------|:----------------------------------------------------------------|
-|  0 | member_id              |                                                                 |
-|  1 | claim_id               | 100 percent unique values                                       |
-|  2 | prescription_fill_date | in the range of 2018-2022                                       |
-|  3 | drug_name              |                                                                 |
-|  4 | dosage                 |                                                                 |
-|  5 | days_supply            | the mass of the values  should be concentrating on 30,60,90     |
-|  6 | first_fill             | in the range of 2018-2022                                       |
-|  7 | mail_order_code        |                                                                 |
-|  8 | drug_ndc_code          |                                                                 |
-|  9 | dispense_quantity      | max is 360                                                      |
-| 10 | generic                | most values should be true                                      |
-| 11 | formulary              | 90 percent and above values should be true                      |
-| 12 | patient_co_pay         | the mass of the values should be concentrating on 50$ and below |
-| 13 | paid_date              | in the range of 2018-2022                                       |
-| 14 | pharmacy_zip           |                                                                 |
-| 15 | therapeutic_class_code |                                                                 |
-| 16 | claim_status           | 90 percent and above values should be P                         |
-| 17 | drug_tier              | all values should be below 5 with the mass concentrating on 1   |
-| 18 | drug_cost              | the mass of the values should be concentrating on 50$ and below |
-| 19 | org_code               |                                                                 |
-| 20 | snapshot_ts_utc        |                                                                 |
-| 21 | dosage_unit_of_measure |                                                                 |
+|  0 | member_id              | all values are also in md_members                               |
+|  1 | org_code               |                                                                 |
+|  2 | claim_id               | 100 percent unique values                                       |
+|  3 | drug_ndc_code          |                                                                 |
+|  4 | drug_name              | all values should be in the table drug_illness (if not, adjust drug_illness) |
+|  5 | first_fill             |                                                                 |
+|  6 | dosage                 |                                                                 |
+|  7 | dosage_unit_of_measure |                                                                 |
+|  8 | days_supply            | the mass of the values should be concentrated on 30,90          |
+|  9 | mail_order_code        | should be almost entirely false                                 |
+| 10 | prescription_fill_date | max value is no later than today, values are distributed mostly uniformly across the year (as function of number of members at that time of the year) |
+| 11 | dispense_quantity      | the mass of the values should be concentrated on 30,90          |
+| 12 | generic                | most values should be true                                      |
+| 13 | formulary              | 90 percent and above values should be true                      |
+| 14 | patient_co_pay         | poisson distribution, most values ~0                            |
+| 15 | paid_date              | max value is no later than today, values are distributed mostly uniformly across the year (as function of number of members at that time of the year) |
+| 16 | therapeutic_class_code |                                                                 |
+| 17 | claim_status           |                                                                 |
+| 18 | pharmacy_zip           |                                                                 |
+| 19 | drug_tier              | max is 5, most values should be 1, next largest group is 3      |
+| 20 | drug_cost              | the mass of the values should be concentrating on 50$ and below |
+| 21 | snapshot_ts_utc        |                                                                 |
 
 
 ## Gaps
