@@ -2,7 +2,7 @@
 ----------------------------------------------
 Note that:
 + The size/number of member_id's in the features table has to be equal in size to md_member table
-+ The below descriptionד are relevant when data is filtered for the last snapshot and only one organization at a time
++ The below descriptions are relevant when data is filtered for the last snapshot and only one organization at a time
 
 Also,
 + Data elements that are constant or Unsupported that appear in Decision Model will damage it and need to be removed 
@@ -26,7 +26,7 @@ Also,
 |  9 | mail_order_code        | should be almost entirely false                                 |
 | 10 | prescription_fill_date | max value is no later than today, values are distributed mostly uniformly across the year (as function of number of members at that time of the year) |
 | 11 | dispense_quantity      | largest groups are 30,90                                        |
-| 12 | generic                | most values should be true                                      |
+| 12 | generic                | most values should be true - it's ok if all true                |
 | 13 | formulary              | 90 percent and above values should be true                      |
 | 14 | patient_co_pay         | poisson distribution, most values ~0. never larger than the corresponding drug cost |
 | 15 | paid_date              | max value is no later than today, values are distributed mostly uniformly across the year (as function of number of members at that time of the year) |
@@ -49,7 +49,7 @@ Also,
 |  2 | record_update_time       |                                                                               |
 |  3 | measure_id               |                                                                               |
 |  4 | compliant_date           |                                                                               |
-|  5 | compliance_value         | values between 0 and 1. distribution constantly changes due to new members and effect of messages. almost all values are non-null and in line with number of members in md_members. for discrete measures (e.g. G2I, SUPD/SPC) the value should change maximum 1 time per year |
+|  5 | compliance_value         | values between 0 and 1. distribution constantly changes due to new members and effect of messages. almost all values are non-null and in line with number of members in md_members. for discrete measures (e.g. SUPD/SPC) the value should change maximum 1 time per year |
 |  6 | allowable_days_remaining |                                                                               |
 |  7 | snapshot_ts_utc          |                                                                               |
 
