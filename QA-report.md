@@ -96,3 +96,20 @@ Also,
 | 10 | transportation_benefits  | most values should be null                                                    |
 | 11 | current_year_benefit_phase | the combined size of group 3 and 4 should be smaller than groups 1 and 2    |                                                                   
 
+## Chronic Conditions
+### Variables Statistical validations
+
+|    | data elements            | statistical tests                                                             |
+|---:|:-------------------------|:------------------------------------------------------------------------------|
+|  0 | member_id                |                                                                               |
+|  1 | org_code                 |                                                                               |
+|  2 | record_update_time       |                                                                               |
+|  3 | has_heart_failure        |                                                                               |
+|  4 | has_chronic_kidney_disease | should be highly correlated with diabetes                                   |
+|  5 | has_cancer               |                                                                               |
+|  6 | has_copd                 |                                                                               |
+|  7 | has_depression           | 1-5 percent of the members should have true                                   |
+|  8 | has_diabetes             | should be compatible with the number of members with supd measure             |
+|  9 | has_ischemic_heart_disease |                                                                             |
+| 10 | stroke_transient_ischemic_attack |                                                                       |
+| 11 | snapshot_ts_utc          |                                                                               |   
