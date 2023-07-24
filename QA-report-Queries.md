@@ -341,4 +341,51 @@ GROUP BY disability
 
 ### Eligibility
 
-#### Assumption 0: member_id is not validated
+#### Assumption 0: member_id is not validated statistically
+
+#### Assumption 1: org_code is not validated statistically
+
+#### Assumption 2: medical_coverage_begin minimum value is the beginning of the year that the contract with MedOrion started
+
+```sql
+SELECT MIN(medical_coverage_begin) AS min_date
+FROM eligibility_data
+```
+
+| min_date    |
+|-------------|
+| [minimum coverage begin date] |
+
+#### Assumption 3: medical_coverage_end maximum value is the end of the current year
+
+```sql
+SELECT MAX(medical_coverage_end) AS max_date
+FROM eligibility_data
+```
+
+| max_date    |
+|-------------|
+| [maximum coverage end date] |
+
+#### Assumption 4: medical_plan_code is not validated statistically
+
+#### Assumption 5: benefits_plan_code is not validated statistically
+
+#### Assumption 6: contracts_100day is not validated statistically
+
+#### Assumption 7: h_contract is not validated statistically
+
+#### Assumption 8: snapshot_ts_utc is not validated statistically
+
+#### Assumption 9: new_in_plan most values should be null (after the initial list of members was loaded)
+
+```sql
+SELECT COUNT(*) AS count_valid
+FROM eligibility_data
+WHERE new_in_plan IS NOT NULL
+```
+
+| 
+| count_valid_new_in_plan|
+|-------------|
+| [count] |
