@@ -160,4 +160,133 @@ FROM rx_data
 #### Assumption 19: drug_tier has a maximum of 5, with most values being 1 and the next largest group being 3
 
 ```sql
-SELECT drug_tier, COUNT(*) AS
+SELECT drug_tier, COUNT(*) AS count
+FROM rx_data
+GROUP BY drug_tier
+ORDER BY count DESC
+LIMIT 5
+```
+
+| drug_tier | count |
+|-----------|-------|
+| 1         | [count] |
+| 3         | [count] |
+| ...       | ...   |
+
+#### Assumption 20: drug_cost follows a Poisson distribution, with values larger or equal to the copay
+
+```sql
+SELECT COUNT(IF(drug_cost < patient_co_pay, 1, NULL)) AS count_invalid
+FROM rx_data
+```
+
+| count_invalid |
+|---------------|
+| 0             |
+
+#### Assumption 21: snapshot_ts_utc is not validated statistically
+
+### Gaps
+
+#### Assumption 0: member_id is not validated statistically
+
+#### Assumption 1: org_code is not validated statistically
+
+#### Assumption 2: record_update_time is not validated statistically
+
+#### Assumption 3: measure_id is not validated statistically
+
+#### Assumption 4: compliant_date is not validated statistically
+
+#### Assumption 5: compliance_value is between 0 and 1, and distribution changes due to new members and messages. Almost all values are non-null and in line with the number of members in md_members. For discrete measures (e.g., SUPD/SPC), the value should change a maximum of 1 time per year.
+
+```sql
+SELECT COUNT(IF(compliance_value < 0 OR compliance_value > 1, 1, NULL)) AS count_invalid,
+       COUNT(IF(compliance_value IS NULL, 1, NULL)) AS count_null
+FROM gaps_data
+```
+
+| count_invalid | count_null |
+|---------------|------------|
+| [count]       | [count]    |
+
+#### Assumption 6: allowable_days_remaining is not validated statistically
+
+#### Assumption 7: snapshot_ts_utc is not validated statistically
+
+### MD Members
+
+#### Assumption 0: member_id all unique values
+
+```sql
+SELECT COUNT(DISTINCT member_id) AS unique_count
+FROM md_members
+```
+
+| unique_count |
+|--------------|
+| [total count] |
+
+#### Assumption 1: org_code is not validated statistically
+
+#### Assumption 2: app_code is not validated statistically
+
+#### Assumption 3: birthday (age) most values in the range of 60-80
+
+```sql
+SELECT APPROX_QUANTILES(age, 100)[OFFSET(50)] AS median_age
+FROM md_members
+```
+
+| median_age |
+|------------|
+| [median of age values] |
+
+#### Assumption 4: gender should be somewhat 50-50
+
+```sql
+SELECT gender, COUNT(*) AS count
+FROM md_members
+GROUP BY gender
+```
+
+| gender | count |
+|--------|-------|
+| male   | [count] |
+| female | [count] |
+
+#### Assumption 5: first_name is not validated statistically
+
+#### Assumption 6: last_name is not validated statistically
+
+#### Assumption 7: city is not validated statistically
+
+#### Assumption 8: county is not validated statistically
+
+#### Assumption 9: state is not validated statistically
+
+#### Assumption 10: zip_code all values should be in the table data_enrichment
+
+```sql
+SELECT COUNT(*) AS count_valid
+FROM md_members m
+LEFT JOIN data_enrichment d ON m.zip_code = d.zip_code
+WHERE d.zip_code IS NULL
+```
+
+| count_valid |
+|-------------|
+| 0           |
+
+#### Assumption 11: email all unique values
+
+```sql
+SELECT COUNT(DISTINCT email) AS unique_count
+FROM md_members
+```
+
+| unique_count |
+|--------------|
+| [total count] |
+
+#### Assumption 12: race largest
