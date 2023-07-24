@@ -15,7 +15,8 @@ WHERE m.member_id IS NULL
 
 #### Assumption 1: org_code is not validated statistically
 
-#### Assumption 2: claim_id has 100 percent unique values
+#### Assumption 2: claim_id has 100 percent unique values 
+
 
 ```sql
 SELECT COUNT(DISTINCT claim_id) AS unique_count
@@ -289,4 +290,55 @@ FROM md_members
 |--------------|
 | [total count] |
 
-#### Assumption 12: race largest
+#### Assumption 12: race largest group is white
+
+```sql
+SELECT race, COUNT(*) AS count
+FROM md_members
+GROUP BY race
+ORDER BY count DESC
+LIMIT 5
+```
+
+| race        | count |
+|-------------|-------|
+| white       | [count] |
+| black       | [count] |
+| ...         | ...   |
+
+#### Assumption 13: lis max value is 4, the largest group is 0
+
+```sql
+SELECT lis, COUNT(*) AS count
+FROM md_members
+GROUP BY lis
+ORDER BY count DESC
+LIMIT 5
+```
+
+| lis  | count |
+|------|-------|
+| 0    | [count] |
+| 1    | [count] |
+| ...  | ...   |
+
+#### Assumption 14: snapshot_ts_utc is not validated statistically
+
+#### Assumption 15: disability most values are false
+
+```sql
+SELECT disability, COUNT(*) AS count
+FROM md_members
+GROUP BY disability
+```
+
+| disability | count |
+|-------------|-------|
+| true        | [count] |
+| false       | [count] |
+
+#### Assumption 16: join_ts_utc is not validated statistically
+
+### Eligibility
+
+#### Assumption 0: member_id is not validated
