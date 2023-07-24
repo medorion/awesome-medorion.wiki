@@ -6,7 +6,6 @@
 SELECT COUNT(*) AS count_valid
 FROM rx_data r
 LEFT JOIN md_members m ON r.member_id = m.member_id
-WHERE m.member_id IS NULL
 ```
 
 | count_valid |
@@ -35,7 +34,6 @@ FROM rx_data
 SELECT COUNT(*) AS count_valid
 FROM rx_data r
 LEFT JOIN drug_illness d ON r.drug_name = d.drug_name
-WHERE d.drug_name IS NULL
 ```
 
 | count_valid |
