@@ -127,7 +127,7 @@ FROM rx_data
 ```
 
 | count_val_true| count_val_false | percentage_true |
-|-----------------|-----------------|
+|-----------------|-----------------|-----------------|
 | [count]         | [count]         | [percentage]    |
 
 #### Assumption 14: patient_co_pay follows a Poisson distribution, with most values around 0, and never larger than the corresponding drug cost
