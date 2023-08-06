@@ -1,9 +1,9 @@
 - [Decision Model Creation Lifecycle](#decision-model-creation-lifecycle)
-- [Data  QA  - TimeLine: initial modeling(Data elements)](#data--qa----timeline-initial-modelingdata-elements)
+- [Data  QA  - Timeline: initial modeling(Data elements)](#data--qa----timeline-initial-modelingdata-elements)
   - [Raw data  - Ops](#raw-data----ops)
   - [Extract Features (Basic- Decision Model driven )](#extract-features-basic--decision-model-driven-)
-- [EBR - TimeLine: initial modeling(weights fine-tuning)](#ebr---timeline-initial-modelingweights-fine-tuning)
-- [EDA  - TimeLine: initial modeling(Data elements)](#eda----timeline-initial-modelingdata-elements)
+- [EBR - TimlLine: initial modeling(weights fine-tuning)](#ebr---timeline-initial-modelingweights-fine-tuning)
+- [EDA  - Timeline: initial modeling(Data elements)](#eda----timeline-initial-modelingdata-elements)
   - [Labeling (Primary)](#labeling-primary)
   - [Labeling (secondary)](#labeling-secondary)
   - [Labeling for Phenotypes  (ternary)](#labeling-for-phenotypes--ternary)
@@ -20,7 +20,7 @@
 ```mermaid
 sequenceDiagram
     
-    TimeLine ->> TimeLine: pre data modeling 
+    Timeline ->> Timeline: pre data modeling 
     loop
     DS->> DS : Clinical Research - Table creation 
     end
@@ -36,7 +36,7 @@ sequenceDiagram
     Behavioral->>DS :  weights validation 
     end
 
-    TimeLine ->> TimeLine: initial modeling(Data elements)  
+    Timeline ->> Timeline: initial modeling(Data elements)  
     DS->>DS  : QA - validating completeness of the data and  correlations
     loop
     DS->>Behavioral : QA results -impact Decision Model 
@@ -45,17 +45,17 @@ sequenceDiagram
     Operations->>DS : Feedback 
     end
 
-    TimeLine ->>TimeLine: initial modeling(weights fine-tuning)
+    Timeline ->>Timeline: initial modeling(weights fine-tuning)
     DS->>DS :  Calculate  EBR  scores 
     loop
     DS ->> Customer success : Report Distributions,Decision Factors Stats and logic(i.e transperncy)
     Customer success ->> Behavioral : Feedback  
     Customer success ->> DS : weights update  
     end
-    TimeLine ->>TimeLine: initial modeling(Model publication)
+    Timeline ->>Timeline: initial modeling(Model publication)
     DS->> Devs/Product : upload EBR table
 
-    TimeLine ->> TimeLine: adjusted modeling
+    Timeline ->> Timeline: adjusted modeling
     Customer success ->> DS : Ads description 
     loop
     DS->> DS : feedback data  analysis 
@@ -81,7 +81,7 @@ sequenceDiagram
        1.5.2 EDA report for the CS 
  -->
 
-# Data  QA  - TimeLine: initial modeling(Data elements) 
+# Data  QA  - Timeline: initial modeling(Data elements) 
 
 ## Raw data  - Ops
 
@@ -125,7 +125,7 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 + Report Decision Model problems 
 
 
-# EBR - TimeLine: initial modeling(weights fine-tuning)
+# EBR - Timeline: initial modeling(weights fine-tuning)
 
 + Acordining to the QA and up to date EDA update the Decision Model 
 + Run Gini test on initial model (synth data validation)
@@ -140,7 +140,7 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 + - [ ] create report  
 + Push EBR
 
-# EDA  - TimeLine: initial modeling(Data elements) 
+# EDA  - Timeline: initial modeling(Data elements) 
 
 
 
@@ -247,7 +247,7 @@ flowchart TB
 ```mermaid
 sequenceDiagram
     
-    TimeLine ->> TimeLine: pre data modeling 
+    Timeline ->> Timeline: pre data modeling 
     loop
     DS->> DS : Clinical Research - Table creation 
     end
