@@ -1,7 +1,6 @@
 
 # Features driven from KPI control 
 
-+  last_pdc before assignment  
 +  group of  measures (i.e  values {MAC},{MAC,MAD},....)
 +  number of days between day of assignment and the last pdc before assignment  
 
