@@ -8,4 +8,5 @@ Decision-Model wiki
 - [[Decision-Model Creation,Validations,Updating]]
 - + [[Pharmacy Measures]]
 - [[Randomized controlled campign Process]]
+- [[Behavioral Science ‐ Customer Success process]]
  
