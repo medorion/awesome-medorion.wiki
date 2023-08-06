@@ -106,7 +106,7 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 
 ```
 
-+ Raw data prior assumption verification [QA report](https://github.com/medorion/Decision-Model/wiki/QA-report)
++ Raw data prior assumption verification [QA report](https://github.com/medorion/awesome-medorion/wiki/QA-report)
 + - [x] Need to consult with Ops about prior assumptions 
 + - [x] Raw data report assumption
 + communicate results  mainly  alerts and values codings conflicts 
