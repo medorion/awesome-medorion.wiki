@@ -1,12 +1,12 @@
 
-# Features driven from KPI control 
+# Features driven from Data Science Insights
 
  
 ```mermaid
 
 
 sequenceDiagram
-    Business->>DS: KPI's
+    Business->>Data Science: KPI's
     loop
     DS->>DS : objective related features for KPI measurements (ctrl/test)
     end
