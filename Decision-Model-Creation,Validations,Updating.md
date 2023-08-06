@@ -22,7 +22,7 @@ sequenceDiagram
     
     Timeline ->> Timeline: pre data modeling 
     loop
-    DS->> DS : Clinical Research - Table creation 
+    Data Science->> Data Science : Clinical Research - Table creation 
     end
     Behavioral->>DS: Decision Model Documentation (Decision factors,concepts,weights)
     loop 
