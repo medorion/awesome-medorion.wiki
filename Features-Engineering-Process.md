@@ -1,10 +1,7 @@
 
 # Features driven from KPI control 
 
-+  group of  measures (i.e  values {MAC},{MAC,MAD},....)
-+  number of days between day of assignment and the last pdc before assignment  
-
-
+ 
 ```mermaid
 
 
