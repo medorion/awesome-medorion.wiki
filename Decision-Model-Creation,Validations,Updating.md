@@ -240,27 +240,3 @@ flowchart TB
 
 ````
 
-
-
-## weweew
-
-```mermaid
-sequenceDiagram
-    
-    Timeline ->> Timeline: pre data modeling 
-    loop
-    DS->> DS : Clinical Research - Table creation 
-    end
-    Behavioral->>DS: Decision Barriers  Model Documentation (Decision factors,concepts,weights)
-    loop 
-    DS->>DS: Features Engineering 
-    end
-    DS->>DS: Scripts ,Yamls
-    DS->>Behavioral : Features validation
-    Behavioral->>DS : Features validation
-    loop
-    DS->>Behavioral :  weights validation 
-    Behavioral->>DS :  weights validation 
-    end
-
-```
