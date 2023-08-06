@@ -118,7 +118,7 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 **create report   for each of the raw tables. Ops Qa level  (e.g na's in measure value , constant approve  column)**
 
 
-+ Engineered features prior assumption verification [QA report](https://github.com/medorion/Decision-Model/wiki/QA-report)
++ Engineered features prior assumption verification [QA report](https://github.com/medorion/awesome-medorion/wiki/QA-report)
 + - [x] features Engineering    
 + - [ ] Engineered features report assumption ( also validate correlations)
 + communicate to both Ops and Behaviral  
