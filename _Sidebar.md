@@ -2,7 +2,7 @@ Decision-Model wiki
 -------------------------------------
 - [[Home]]
 - [[Decision-Model Creation,Validations,Updating]]
-- + [[Pharmacy Measures]]
+- + [[Example: Pharmacy Measures]]
 - [[Data QA EDA]]
 - + [[QA report]]
 - + [[QA report Queries]]
