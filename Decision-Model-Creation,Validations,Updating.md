@@ -2,7 +2,7 @@
 - [Data  QA  - Timeline: initial modeling(Data elements)](#data--qa----timeline-initial-modelingdata-elements)
   - [Raw data  - Ops](#raw-data----ops)
   - [Extract Features (Basic- Decision Model driven )](#extract-features-basic--decision-model-driven-)
-- [EBR - TimlLine: initial modeling(weights fine-tuning)](#ebr---timeline-initial-modelingweights-fine-tuning)
+- [EBR - Timeline: initial modeling(weights fine-tuning)](#ebr---timeline-initial-modelingweights-fine-tuning)
 - [EDA  - Timeline: initial modeling(Data elements)](#eda----timeline-initial-modelingdata-elements)
   - [Labeling (Primary)](#labeling-primary)
   - [Labeling (secondary)](#labeling-secondary)
