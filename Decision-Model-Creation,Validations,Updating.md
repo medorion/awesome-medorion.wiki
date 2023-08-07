@@ -9,7 +9,6 @@
   - [Labeling for Phenotypes  (ternary)](#labeling-for-phenotypes--ternary)
     - [Misc](#misc)
     - [Process DS (inner look)](#process-ds-inner-look)
-  - [weweew](#weweew)
 
 
 
