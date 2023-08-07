@@ -6,7 +6,7 @@ Decision-Model wiki
 - [[Data QA EDA]]
 - + [[QA report]]
 - + [[QA report Queries]]
-- [[Dynamic Random Control Group Allocation]]
 - [[Features Engineering Process]]
+- [[Randomized Control Group Dynamic  Allocation]]
 - [[Behavioral Science ‐ Customer Success process]]
  
