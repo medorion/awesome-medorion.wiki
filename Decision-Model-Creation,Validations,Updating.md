@@ -159,13 +159,13 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
 
 |  date   |member          |adherence                                               |
 |---:|:-----------------------|:----------------------------------------------------------------|
-|  0 | Jhon              |         1                                                        |
-|  1 | Jhon               | 1                                    |
-|  2 | Jhon | 1                                      |
-|  3 | Jhon              |       0                                                          |
-|  4 | Jhon                 |                        0                                         |
-|  5 | Jhon            | 0    |
-|  6 | Jhon             | 0                                      |
+|  0 | John              |         1                                                        |
+|  1 | John               | 1                                    |
+|  2 | John | 1                                      |
+|  3 | John              |       0                                                          |
+|  4 | John                 |                        0                                         |
+|  5 | John            | 0    |
+|  6 | John             | 0                                      |
   
 +  extract all info with regard to date 2 : pharmacy location before and after , copay's before and after , other medications
 +  - [ ] labeling infra 
@@ -176,13 +176,13 @@ profile_Rx.to_file("C:/Users/haiml/Downloads/Rx_report.html")
   
 |  date   |member          |adherence                                               |
 |---:|:-----------------------|:----------------------------------------------------------------|
-|  0 | Jhon              |        0                                                        |
-|  1 | Jhon               | 0                                    |
-|  2 | Jhon | 0                                      |
-|  3 | Jhon              |       0                                                          |
-|  4 | Jhon                 |                        0                                         |
-|  5 | Jhon            | 1    |
-|  6 | Jhon             | 1                                      |
+|  0 | John              |        0                                                        |
+|  1 | John               | 0                                    |
+|  2 | John | 0                                      |
+|  3 | John              |       0                                                          |
+|  4 | John                 |                        0                                         |
+|  5 | John            | 1    |
+|  6 | John             | 1                                      |
   
 + extract all info with regard to date 5 : pharmacy location before and after , copay's before and after , other medications 
 +  - [ ] labeling infra 
